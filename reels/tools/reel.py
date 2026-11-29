@@ -1,4 +1,6 @@
-import subprocess, math, json, sys
+import subprocess, math, json, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from endcard import draw_search
 from PIL import Image, ImageDraw, ImageFont
 S=json.load(open(sys.argv[1],encoding="utf-8")); OUT=sys.argv[2]
 JA=S["lang"]=="ja"
@@ -57,6 +59,8 @@ def mk(i):
     return s
 def se(f,n):
     t=f/n; im,o=fb(); d=ImageDraw.Draw(o); a=int(255*ease(t*3))
+    if S.get("search"):
+        y=ctext(d,480,S["end_title"],F(FB,76),WHITE,a); y=draw_search(d,y+50,S,F,FB,FD,ctext,W,a); ctext(d,y+90,S["end_dim"],F(FR,36),DIM,a,6); return fin(im,o)
     y=ctext(d,520,S["end_title"],F(FB,76),WHITE,a); y=ctext(d,y+60,S["end_gold"],F(FD,50),GOLD,a,8); ctext(d,y+80,S["end_dim"],F(FR,36),DIM,a,6); return fin(im,o)
 scenes=[(3.6,s1),(3.0,s2)]+[(5.6,mk(i)) for i in range(3)]+[(4.4,se)]  # 2026-11-23 조금 느리게
 TMP=OUT+".v.mp4"

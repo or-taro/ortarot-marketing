@@ -1,4 +1,7 @@
 import subprocess, math, json, sys
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from endcard import draw_search
 from PIL import Image, ImageDraw, ImageFont
 S=json.load(open(sys.argv[1],encoding="utf-8")); OUT=sys.argv[2]; JA=S["lang"]=="ja"
 W,H,FPS=1080,1920,30
@@ -51,6 +54,8 @@ def s_rv(f,n):
 def s_end(f,n):
     t=f/n; im,o=frame(); d=ImageDraw.Draw(o); a=int(255*ease(t*3))
     y=ctext(d,420,S["love_label"],F(FD,48),GOLD,a); y=ctext(d,y+10,S["love"],F(FB,68),WHITE,a,8)
+    if S.get("search"):
+        y=draw_search(d,y+80,S,F,FB,FD,ctext,W,a); ctext(d,y+70,S["dim"],F(FR,34),DIM,a,6); return fin(im,o)
     y=ctext(d,y+90,S["save"],F(FD,46),GOLD,a,6); ctext(d,y+70,S["dim"],F(FR,34),DIM,a,6); return fin(im,o)
 scenes=[(3.0,s_hook),(1.2,s_flip),(4.2,s_up),(1.2,s_rot),(4.2,s_rv),(4.4,s_end)]  # 2026-11-23 조금 느리게
 TMP=OUT+".v.mp4"

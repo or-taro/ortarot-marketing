@@ -3,6 +3,9 @@ spec: {"lang":"ko|ja","handle":"@or._tarot","id":12,"rev":false,"date":"11/24 (�
        "title":"잠시 멈춰 보는 하루","line":"서두르지 않아도 괜찮아요\\n다른 각도에서 보면 답이 보여요","end":"내 질문으로 직접 뽑아 보고 싶다면\\n프로필 링크의 오르타로에서","dim":"재미와 자기 성찰을 위한 참고용입니다",
        "music":"bgm.wav"}"""
 import subprocess, math, json, sys, os
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from endcard import draw_search
 from PIL import Image, ImageDraw, ImageFont
 S = json.load(open(sys.argv[1], encoding="utf-8")); OUT = sys.argv[2]; JA = S["lang"] == "ja"
 W, H, FPS = 1080, 1920, 30
@@ -46,6 +49,9 @@ def s_msg(f, n):
     return fin(im, o)
 def s_end(f, n):
     t = f/n; im, o = frame(); d = ImageDraw.Draw(o); a = int(255*ease(t*3))
+    if S.get("search"):
+        y = ctext(d, 560, S["title"], F(FB, 72), WHITE, a); y = draw_search(d, y+50, S, F, FB, FD, ctext, W, a); ctext(d, y+90, S["dim"], F(FR, 34), DIM, a, 6)
+        return fin(im, o)
     y = ctext(d, 640, S["title"], F(FB, 72), WHITE, a); y = ctext(d, y+70, S["end"], F(FD, 48), GOLD, a, 8); ctext(d, y+80, S["dim"], F(FR, 34), DIM, a, 6)
     return fin(im, o)
 scenes = [(3.2, s_hook), (1.4, s_flip), (8.5, s_msg), (4.4, s_end)]  # 2026-11-23 주인님 "빠르다" → 12초→17.5초
