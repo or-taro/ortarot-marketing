@@ -219,6 +219,12 @@ def cmd_insights():
             print("POST", acc, name, json.dumps(nums))
         except RuntimeError as e:
             print("POST", acc, name, "FAIL", str(e)[:200])
+            # 인사이트 권한이 없을 때: 게시물 기본 숫자(좋아요·댓글)만이라도 읽는다
+            try:
+                m = call(acc, "GET", rec["id"], fields="like_count,comments_count")
+                print("POSTBASIC", acc, name, json.dumps({"likes": m.get("like_count"), "comments": m.get("comments_count")}))
+            except RuntimeError as e2:
+                print("POSTBASIC", acc, name, "FAIL", str(e2)[:200])
     for acc in TOKENS:
         if TOKENS[acc]:
             try:
