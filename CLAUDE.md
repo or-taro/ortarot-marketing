@@ -140,6 +140,11 @@
 - 채널 개설 완료(2026-11-19): 오르타로 OR TAROT, @or._tarot (UC7GPybT0yV-jnzZ4xtdGBqw). 설명·플레이 링크(utm_source=youtube)·앱 아이콘·배너(blog/img 아님, 세션에서 만든 yt_banner.jpg) 적용.
 - (참고) 주인님 기존 채널 Ai_or(@Ai-or, 음악 플레이리스트, 구독 10·누적 조회 3.1천)가 있음. 디 의견: 그대로 두고 같은 구글 계정에 새 채널 "오르타로 OR TAROT"를 만들어 쓰기(생성은 주인님). 2026-11-19 주인님 새 채널로 결정(Ai_or는 운영 안 함, 손대지 않음). 링크 utm_source=youtube&utm_medium=channel.
 
+## 일본 인스타 링크 페이지 방문 수 (2026-12-03 주인님 "iOS 클릭률")
+- @or._tarot.jp 프로필 링크 = https://or-taro.github.io/ortarot-marketing/jp/ (`docs/jp/index.html`, 2026-11-16 제작: 아이폰은 '準備中' 안내, 안드로이드는 Play 버튼)
+- 2026-12-03부터 방문 수 기록: 페이지가 Supabase 입구 `ortarot-link-hit`로 {page:jp, os:ios|android|other, event:view|play}만 보냄 → 표 `ortarot_link_hits`(날짜·페이지·OS·행동별 개수). IP·기기 정보·쿠키 저장 안 함
+- 읽는 법(Supabase 연결된 방): `select os, event, sum(n) from ortarot_link_hits where page='jp' group by 1,2`. 주간 보고에 'iOS 비율·Play 버튼 클릭' 포함. 2주 모이면 iOS 앱 필요성 판단 자료로
+
 ## 틱톡 (2026-11-27 주인님 계정 생성)
 - 계정: ORTAROT, @ortarot (tiktok.com/@ortarot). **일본어 계정**(2026-11-27 주인님: 첫 게시물 일본어).
 - 업로드: 주인님 수동. 공식 Content Posting API는 심사 전 '나만 보기'·비공개 계정만 가능 → 자동은 보류(유튜브와 같음).
