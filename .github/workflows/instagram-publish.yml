@@ -8,7 +8,7 @@ name: Instagram publish
 on:
   schedule:
     - cron: "12,42 * * * *"    # 30분마다 대기열 확인
-    - cron: "40 21 * * *"      # 매일 06:40 KST (07:00 게시 대비)
+    - cron: "40 20 * * *"      # 매일 05:40 KST (한국 06:00·일본 07:00 게시 대비)
     - cron: "27 18 * * 0"      # 매주 월 03:27 KST 토큰 갱신
   workflow_dispatch:
     inputs:
